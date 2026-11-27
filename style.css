@@ -1,0 +1,144 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #101827;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding: 25px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #aab5c5;
+}
+
+.card {
+  background: #1e293b;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.login label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.login-row {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 7px;
+  border: 1px solid #64748b;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.cards .card {
+  text-align: center;
+}
+
+h3 {
+  color: #aab5c5;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.cards h2 {
+  color: #38bdf8;
+  font-size: 24px;
+}
+
+.controls h2,
+.card > h2 {
+  margin-bottom: 18px;
+}
+
+button {
+  border: none;
+  padding: 13px 25px;
+  border-radius: 7px;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.on {
+  background: #16a34a;
+}
+
+.off {
+  background: #dc2626;
+}
+
+#connectBtn {
+  background: #0284c7;
+}
+
+#message,
+#commandMessage {
+  color: #facc15;
+  margin-top: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 480px;
+}
+
+th, td {
+  padding: 13px;
+  text-align: center;
+  border-bottom: 1px solid #475569;
+}
+
+th {
+  color: #38bdf8;
+}
+
+@media (max-width: 550px) {
+  body {
+    padding: 12px;
+  }
+
+  .login-row {
+    flex-direction: column;
+  }
+}
