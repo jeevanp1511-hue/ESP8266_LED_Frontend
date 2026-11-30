@@ -1,56 +1,94 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ESP8266 IoT Dashboard</title>
+  <title>ESP8266 IoT LED Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <main class="container">
-    <header>
-      <h1>ESP8266 IoT Dashboard</h1>
-      <p>Remote LED Control & Monitoring</p>
+    <header class="page-header">
+      <div>
+        <h1>ESP8266 IoT LED Dashboard</h1>
+        <p class="subtitle">Remote NodeMCU Control &amp; Hardware State Monitor</p>
+      </div>
+      <button id="disconnectBtn" class="btn-secondary" type="button" hidden>Disconnect</button>
     </header>
 
-    <section class="login card">
-      <label for="dashboardKey">Dashboard access key</label>
-      <div class="login-row">
-        <input id="dashboardKey" type="password"
-               placeholder="Enter your private dashboard key">
-        <button id="connectBtn">Connect</button>
-      </div>
-      <p id="message">Enter your key to access your device.</p>
+    <section id="loginSection" class="login card">
+      <form id="loginForm">
+        <label for="dashboardKey">Dashboard Access Key</label>
+        <div class="login-row">
+          <input
+            id="dashboardKey"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your private dashboard key"
+            required
+          >
+          <button id="connectBtn" class="btn-primary" type="submit">Connect</button>
+        </div>
+      </form>
+      <p id="message" class="status-msg" role="status">Enter your key to access your device.</p>
     </section>
 
     <section id="dashboard" hidden>
       <div class="cards">
-        <div class="card">
-          <h3>PHYSICAL LED STATUS</h3>
-          <h2 id="status">UNKNOWN</h2>
+        <div class="card stat-card">
+          <h3>CONNECTION STATUS</h3>
+          <div class="status-row">
+            <span id="connDot" class="dot dot-unknown" aria-hidden="true"></span>
+            <h2 id="connectionStatus">CHECKING...</h2>
+          </div>
+          <p id="lastSeenText" class="meta-text">Last seen: Never</p>
         </div>
 
-        <div class="card">
+        <div class="card stat-card">
+          <h3>PHYSICAL LED STATUS</h3>
+          <div class="status-row">
+            <span id="ledBulb" class="led-bulb led-unknown" aria-hidden="true"></span>
+            <h2 id="status">UNKNOWN</h2>
+          </div>
+          <p id="physicalNote" class="meta-text">Confirmed by ESP8266 hardware</p>
+        </div>
+
+        <div class="card stat-card">
           <h3>REQUESTED STATUS</h3>
           <h2 id="desired">OFF</h2>
+          <p id="syncNote" class="meta-text">In sync</p>
         </div>
 
-        <div class="card">
+        <div class="card stat-card">
           <h3>TOTAL LED ON TIME</h3>
           <h2 id="totalTime">00:00:00</h2>
+          <p id="currentSessionText" class="meta-text">Current session: 00:00:00</p>
         </div>
       </div>
 
       <section class="card controls">
-        <h2>LED Controls</h2>
-        <button id="onBtn" class="on">LED ON</button>
-        <button id="offBtn" class="off">LED OFF</button>
-        <p id="commandMessage">Waiting for command...</p>
+        <div class="controls-header">
+          <div>
+            <h2>LED Controls</h2>
+            <p class="meta-text">GPIO5 (D1) &bull; Physical LED updates after ESP8266 poll</p>
+          </div>
+          <span id="syncTimestamp" class="meta-text">Last sync: --</span>
+        </div>
+
+        <div class="button-group">
+          <button id="onBtn" class="on" type="button">Turn LED ON</button>
+          <button id="offBtn" class="off" type="button">Turn LED OFF</button>
+        </div>
+        <p id="commandMessage" class="status-msg" role="status">Ready for commands.</p>
       </section>
 
       <section class="card">
-        <h2>Activity History</h2>
+        <div class="history-header">
+          <h2>Activity History</h2>
+          <span id="eventCount" class="meta-text">0 events</span>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -58,7 +96,7 @@
                 <th>Date</th>
                 <th>Time</th>
                 <th>Status</th>
-                <th>Duration</th>
+                <th>Session Duration</th>
               </tr>
             </thead>
             <tbody id="history"></tbody>
@@ -70,4 +108,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>
